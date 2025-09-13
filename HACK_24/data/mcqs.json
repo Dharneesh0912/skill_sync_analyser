@@ -1,0 +1,94 @@
+{
+  "Python": [
+    {
+      "id": 1,
+      "question": "What is the output of print(2 ** 3 ** 2) in Python?",
+      "options": ["64", "512", "36", "72"],
+      "answer": "512"
+    },
+    {
+      "id": 2,
+      "question": "Which of these is NOT a built-in data structure in Python?",
+      "options": ["List", "Tuple", "Array", "Dictionary"],
+      "answer": "Array"
+    },
+    {
+      "id": 3,
+      "question": "What does the 'with' statement in Python provide?",
+      "options": ["Exception handling", "Context management", "Loop control", "Function decoration"],
+      "answer": "Context management"
+    }
+  ],
+  "JavaScript": [
+    {
+      "id": 1,
+      "question": "What does '===' operator do in JavaScript?",
+      "options": ["Type conversion and value comparison", "Only value comparison", "Only type comparison", "Strict equality comparison"],
+      "answer": "Strict equality comparison"
+    },
+    {
+      "id": 2,
+      "question": "What is hoisting in JavaScript?",
+      "options": ["Moving variables to top of scope", "Lifting heavy objects", "Function optimization", "Variable declaration"],
+      "answer": "Moving variables to top of scope"
+    }
+  ],
+  "SQL": [
+    {
+      "id": 1,
+      "question": "Which SQL clause is used to filter records?",
+      "options": ["FILTER", "WHERE", "HAVING", "CONDITION"],
+      "answer": "WHERE"
+    },
+    {
+      "id": 2,
+      "question": "What is the purpose of GROUP BY clause?",
+      "options": ["To filter groups", "To sort results", "To group rows with same values", "To join tables"],
+      "answer": "To group rows with same values"
+    }
+  ],
+  "Algorithms": [
+    {
+      "id": 1,
+      "question": "What is the time complexity of binary search?",
+      "options": ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+      "answer": "O(log n)"
+    },
+    {
+      "id": 2,
+      "question": "Which sorting algorithm has worst-case O(n^2) time complexity?",
+      "options": ["Merge Sort", "Quick Sort", "Heap Sort", "Bubble Sort"],
+      "answer": "Bubble Sort"
+    }
+  ],
+  "Data Structures": [
+    {
+      "id": 1,
+      "question": "Which data structure uses LIFO principle?",
+      "options": ["Queue", "Stack", "Linked List", "Tree"],
+      "answer": "Stack"
+    },
+    {
+      "id": 2,
+      "question": "What is the time complexity of inserting at the end of a dynamic array?",
+      "options": ["O(1)", "O(n)", "O(log n)", "O(n^2)"],
+      "answer": "O(1)"
+    }
+  ],
+  "C++": [
+    {
+      "id": 1,
+      "question": "What is the purpose of 'virtual' keyword in C++?",
+      "options": ["To make function inline", "To enable polymorphism", "To declare constants", "To optimize memory"],
+      "answer": "To enable polymorphism"
+    }
+  ],
+  "Distributed Systems": [
+    {
+      "id": 1,
+      "question": "What is the CAP theorem in distributed systems?",
+      "options": ["A system can have at most two of Consistency, Availability, Partition Tolerance", "A system must have all three: Consistency, Availability, Partition Tolerance", "A system can have all three properties simultaneously", "A system only needs Consistency and Availability"],
+      "answer": "A system can have at most two of Consistency, Availability, Partition Tolerance"
+    }
+  ]
+}

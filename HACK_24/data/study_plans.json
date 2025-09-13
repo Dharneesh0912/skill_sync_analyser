@@ -1,0 +1,18 @@
+{
+  "Python": "1. Start with Python basics on Codecademy or Coursera\n2. Practice on HackerRank Python challenges\n3. Build a small project like a calculator or todo app\n4. Learn popular libraries like Pandas, NumPy, and Flask",
+  "Java": "1. Learn Java syntax and OOP concepts on Udemy\n2. Practice on LeetCode with Java problems\n3. Build a console application\n4. Learn Spring Boot for backend development",
+  "JavaScript": "1. Complete JavaScript basics on freeCodeCamp\n2. Learn DOM manipulation and events\n3. Practice with small interactive web projects\n4. Learn React or Vue.js framework",
+  "C++": "1. Learn C++ syntax and memory management\n2. Practice data structures and algorithms in C++\n3. Work on competitive programming problems\n4. Build a performance-intensive application",
+  "SQL": "1. Learn basic SQL queries on W3Schools\n2. Practice on SQLZoo or LeetCode database problems\n3. Learn about database design and normalization\n4. Work with real datasets and complex queries",
+  "AWS": "1. Start with AWS Cloud Practitioner essentials\n2. Hands-on with EC2, S3, and RDS services\n3. Learn about IAM and security best practices\n4. Prepare for AWS Solutions Architect certification",
+  "React": "1. Learn React fundamentals on official documentation\n2. Build components and manage state\n3. Learn React Router for navigation\n4. Create a full CRUD application with React",
+  "Machine Learning": "1. Learn Python for data science\n2. Study linear algebra and statistics basics\n3. Take Andrew Ng's ML course on Coursera\n4. Build projects with scikit-learn and TensorFlow",
+  "Data Structures": "1. Study arrays, linked lists, stacks, and queues\n2. Learn trees and graphs concepts\n3. Practice implementation in your preferred language\n4. Solve problems on LeetCode and HackerRank",
+  "Algorithms": "1. Learn time and space complexity analysis\n2. Study sorting and searching algorithms\n3. Practice dynamic programming problems\n4. Master graph algorithms and problem-solving patterns",
+  "Docker": "1. Learn Docker basics and container concepts\n2. Practice building and running containers\n3. Learn Docker Compose for multi-container apps\n4. Study Docker networking and volumes",
+  "Kubernetes": "1. Learn Kubernetes architecture and components\n2. Practice with minikube or kind clusters\n3. Learn deployments, services, and ingress\n4. Study Helm charts and Kubernetes security",
+  "Distributed Systems": "1. Study system design principles\n2. Learn about microservices architecture\n3. Practice with message queues and distributed caching\n4. Build a simple distributed application",
+  "Data Visualization": "1. Learn matplotlib and seaborn for basic plots\n2. Study Tableau or Power BI for business intelligence\n3. Practice creating dashboards and interactive visualizations\n4. Learn best practices for data storytelling",
+  "TypeScript": "1. Learn TypeScript basics and type system\n2. Practice converting JavaScript projects to TypeScript\n3. Learn advanced types and generics\n4. Integrate TypeScript with React or Angular",
+  "Node.js": "1. Learn Node.js fundamentals and event loop\n2. Build REST APIs with Express.js\n3. Learn about middleware and error handling\n4. Study authentication and database integration"
+}

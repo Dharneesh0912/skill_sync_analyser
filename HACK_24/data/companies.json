@@ -1,0 +1,27 @@
+{
+  "Google": {
+    "Software Engineer": ["Python", "Java", "C++", "Algorithms", "Data Structures", "Distributed Systems", "Git", "Linux"],
+    "Data Scientist": ["Python", "R", "SQL", "Machine Learning", "Statistics", "Data Visualization", "Pandas", "NumPy"],
+    "Frontend Developer": ["JavaScript", "HTML", "CSS", "React", "TypeScript", "Web Performance", "Responsive Design"]
+  },
+  "Amazon": {
+    "Frontend Developer": ["JavaScript", "HTML", "CSS", "React", "TypeScript", "Web Performance", "AWS"],
+    "Cloud Engineer": ["AWS", "Python", "Networking", "Security", "Docker", "Kubernetes", "Terraform"],
+    "Data Analyst": ["SQL", "Python", "Excel", "Tableau", "Data Visualization", "Statistics"]
+  },
+  "Microsoft": {
+    "Software Engineer": ["C#", ".NET", "Azure", "SQL Server", "JavaScript", "Algorithms", "Data Structures"],
+    "DevOps Engineer": ["Azure", "Docker", "Kubernetes", "CI/CD", "PowerShell", "Infrastructure as Code"],
+    "Product Manager": ["Product Strategy", "Market Research", "Agile", "SQL", "Data Analysis", "Project Management"]
+  },
+  "Netflix": {
+    "Backend Engineer": ["Java", "Spring Boot", "Microservices", "AWS", "Distributed Systems", "Database Design"],
+    "iOS Developer": ["Swift", "Objective-C", "iOS SDK", "Xcode", "UI/UX Design", "REST APIs"],
+    "Data Engineer": ["Python", "SQL", "Spark", "Big Data", "ETL", "Data Warehousing", "AWS"]
+  },
+  "Tesla": {
+    "Embedded Systems Engineer": ["C", "C++", "Python", "RTOS", "Embedded Linux", "Hardware Design"],
+    "Autopilot Engineer": ["Python", "C++", "Machine Learning", "Computer Vision", "Robotics", "Sensor Fusion"],
+    "Full Stack Developer": ["JavaScript", "React", "Node.js", "Python", "SQL", "AWS", "Docker"]
+  }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            position: relative;
+        }
+        .score-circle span {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .question-review {
+            margin: 15px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .correct {
+            color: green;
+            font-weight: bold;
+        }
+        .incorrect {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Quiz Results</h1>
+            <p>Your performance for {{ company }} - {{ role }}</p>
+        </header>
+
+        <main>
+            <div class="results-section">
+                <div class="score-display">
+                    <h2>Your Score: {{ score }}/{{ total_questions }} ({{ quiz_percentage|round|int }}%)</h2>
+                    <div class="score-circle" data-score="{{ quiz_percentage|round|int }}">
+                        <span>{{ quiz_percentage|round|int }}%</span>
+                    </div>
+                </div>
+
+                <div class="feedback">
+                    {% if quiz_percentage >= 80 %}
+                    <div class="positive-feedback">
+                        <h3>Excellent!</h3>
+                        <p>You have strong knowledge in the required skills for this role.</p>
+                    </div>
+                    {% elif quiz_percentage >= 60 %}
+                    <div class="neutral-feedback">
+                        <h3>Good effort!</h3>
+                        <p>You have decent knowledge but could benefit from more practice.</p>
+                    </div>
+                    {% else %}
+                    <div class="improvement-feedback">
+                        <h3>Needs improvement</h3>
+                        <p>Consider reviewing the study materials to strengthen your knowledge.</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="answers-review">
+                    <h2>Review Your Answers</h2>
+                    {% for question in questions %}
+                    <div class="question-review">
+                        <h3>Question {{ loop.index }}: {{ question.question }}</h3>
+                        <p class="correct-answer">Correct answer: {{ question.answer }}</p>
+                        <p class="your-answer">Your answer: {{ user_answers[question.id] }}</p>
+                        {% if user_answers[question.id] == question.answer %}
+                        <p class="result correct">✓ Correct</p>
+                        {% else %}
+                        <p class="result incorrect">✗ Incorrect</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="actions">
+                    <a href="{{ url_for('index') }}" class="btn-primary">Analyze Another Resume</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Animate score circle
+        document.addEventListener('DOMContentLoaded', function() {
+            const scoreCircle = document.querySelector('.score-circle');
+            const score = parseInt(scoreCircle.getAttribute('data-score'));
+            let progress = 0;
+            
+            const interval = setInterval(() => {
+                if (progress >= score) {
+                    clearInterval(interval);
+                    return;
+                }
+                progress++;
+                scoreCircle.style.background = `conic-gradient(#4caf50 ${progress * 3.6}deg, #e0e0e0 0deg)`;
+            }, 20);
+        });
+    </script>
+</body>
+</html>

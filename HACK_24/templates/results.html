@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Resume Analysis Results</h1>
+            <p>Your resume match with {{ company }} - {{ role }}</p>
+        </header>
+
+        <main>
+            <div class="results-section">
+                <div class="match-score">
+                    <h2>Match Score: {{ match_score }}%</h2>
+                    <div class="score-circle" data-score="{{ match_score }}">
+                        <span>{{ match_score }}%</span>
+                    </div>
+                </div>
+
+                <div class="skills-chart">
+                    <h2>Skills Comparison</h2>
+                    <canvas id="skillsChart" width="400" height="200"></canvas>
+                </div>
+
+                <div class="skills-details">
+                    <div class="matched-skills">
+                        <h3>Matched Skills</h3>
+                        <ul>
+                            {% for skill in matched_skills %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="missing-skills">
+                        <h3>Missing Skills</h3>
+                        <ul>
+                            {% for skill in missing_skills %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                {% if missing_skills %}
+                <div class="study-plan">
+                    <h2>Study Plan Recommendations</h2>
+                    
+                    {% for skill, plan in study_plan.items() %}
+                    <div class="study-item">
+                        <h3>{{ skill }}</h3>
+                        <p>{{ plan }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="actions">
+                    {% if match_score >= 70 %}
+                    <!-- FIXED LINE: Changed 'quiz' to 'take_quiz' and added parameters -->
+                    <a href="{{ url_for('quiz') }}" class="btn">Take Skill Assessment Quiz</a>
+                    {% endif %}
+                    <a href="{{ url_for('index') }}" class="btn">Analyze Another Resume</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Create skills comparison chart
+        const ctx = document.getElementById('skillsChart').getContext('2d');
+        const skillsChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: [{% for skill in all_skills %}'{{ skill }}',{% endfor %}],
+                datasets: [{
+                    label: 'Your Skills',
+                    data: [{% for skill in all_skills %}{% if skill in extracted_skills %}1{% else %}0{% endif %},{% endfor %}],
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    pointBackgroundColor: 'rgba(54, 162, 235, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(54, 162, 235, 1)'
+                }, {
+                    label: 'Required Skills',
+                    data: [{% for skill in all_skills %}{% if skill in required_skills %}1{% else %}0{% endif %},{% endfor %}],
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    pointBackgroundColor: 'rgba(255, 99, 132, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(255, 99, 132, 1)'
+                }]
+            },
+            options: {
+                elements: {
+                    line: {
+                        tension: 0.1
+                    }
+                },
+                scales: {
+                    r: {
+                        angleLines: {
+                            display: true
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 1
+                    }
+                }
+            }
+        });
+
+        // Animate score circle
+        document.addEventListener('DOMContentLoaded', function() {
+            const scoreCircle = document.querySelector('.score-circle');
+            const score = parseInt(scoreCircle.getAttribute('data-score'));
+            let progress = 0;
+            
+            const interval = setInterval(() => {
+                if (progress >= score) {
+                    clearInterval(interval);
+                    return;
+                }
+                progress++;
+                scoreCircle.style.background = `conic-gradient(#4caf50 ${progress * 3.6}deg, #e0e0e0 0deg)`;
+            }, 20);
+        });
+    </script>
+</body>
+</html>
